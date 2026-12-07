@@ -12,7 +12,7 @@
 const double PI = 3.14159265358979323846;
 
 int main() {
-    // Генератор случайных чисел
+    // генератор случайных чисел
     std::random_device rd;
     std::mt19937 gen(rd());
     std::uniform_real_distribution<> disRadius(1.0, 10.0);
@@ -21,7 +21,7 @@ int main() {
 
     std::vector<std::shared_ptr<Curve>> curves;
 
-    // Заполняем контейнер
+    // заполнить контейнер
     for (int i = 0; i < 10; ++i) {
         int type = disType(gen);
         if (type == 0) {
@@ -35,7 +35,7 @@ int main() {
         }
     }
 
-    // Вывод при t = PI/4
+   
     std::cout << "--- Points and Derivatives at t = PI/4 ---\n";
     double t = PI / 4.0;
     for (const auto& curve : curves) {
@@ -45,7 +45,7 @@ int main() {
             << "Derivative: (" << d.x << ", " << d.y << ", " << d.z << ")\n";
     }
 
-    // Второй контейнер (только окружности)
+    // второй контейнер 
     std::vector<std::shared_ptr<Circle>> circles;
     for (const auto& curve : curves) {
         if (auto circle = std::dynamic_pointer_cast<Circle>(curve)) {
@@ -53,7 +53,7 @@ int main() {
         }
     }
 
-    // Сортировка по радиусу
+    // сортировка по радиусу
     std::sort(circles.begin(), circles.end(),
         [](const std::shared_ptr<Circle>& a, const std::shared_ptr<Circle>& b) {
             return a->getRadius() < b->getRadius();
@@ -65,7 +65,7 @@ int main() {
     }
     std::cout << "\n";
 
-    // Сумма радиусов
+    // сумма
     double totalSum = std::accumulate(circles.begin(), circles.end(), 0.0,
         [](double sum, const std::shared_ptr<Circle>& c) {
             return sum + c->getRadius();
